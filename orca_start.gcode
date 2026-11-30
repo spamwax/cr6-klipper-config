@@ -31,6 +31,7 @@ TEMPERATURE_WAIT SENSOR=extruder MINIMUM=220
 TEMPERATURE_WAIT SENSOR=extruder MINIMUM=140
 {endif}
 
+STATUS_HOMING
 ; First Home the X-Y axes
 G28 X Y
 STABLE_Z_HOME  ; instead of G28 Z
@@ -40,6 +41,7 @@ SET_GCODE_OFFSET Z=0 MOVE=1
 ; ____________________________________________________________________________________
 EUCLID_PROBE_BEGIN_BATCH
 
+STATUS_CALIBRATING_Z
 CALIBRATE_Z BED_POSITION={(adaptive_bed_mesh_min[0]+adaptive_bed_mesh_max[0])/2},{(adaptive_bed_mesh_min[1]+adaptive_bed_mesh_max[1])/2}
 
 ; Further increase extruder temperature while we are doing bed mesh.
@@ -51,6 +53,7 @@ SET_HEATER_TEMPERATURE HEATER=extruder TARGET=210
 
 ; =============== Bed Mesh Stuff =====================
 ; Always pass `ADAPTIVE_MARGIN=0` because Orca has already handled `adaptive_bed_mesh_margin` internally
+STATUS_MESHING
 BED_MESH_CALIBRATE mesh_min={adaptive_bed_mesh_min[0]},{adaptive_bed_mesh_min[1]} mesh_max={adaptive_bed_mesh_max[0]},{adaptive_bed_mesh_max[1]} ADAPTIVE_MARGIN=0 ALGORITHM=[bed_mesh_algo] ADAPTIVE=1 PROFILE="live-adaptive"
 BED_MESH_PROFILE   SAVE="live-adaptive"
 BED_MESH_PROFILE   LOAD="live-adaptive"
@@ -98,4 +101,4 @@ _CLIENT_LINEAR_MOVE X={first_layer_print_min[0]} Y={first_layer_print_min[1]} F=
 
 ; START_PRINT macro will load default bed mesh profile, so we need to load the live-adaptive profile again
 BED_MESH_PROFILE LOAD="live-adaptive"
-
+STATUS_PRINTING

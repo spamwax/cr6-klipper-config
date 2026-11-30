@@ -20,7 +20,7 @@ POWER_OFF_PRINTER MAX_TEMP=70 ; wait for hotend to cooldown to 50 before powerin
 CAMERA_OFF_DELAYED N=30
 
 MY_TIMELAPSE_RENDER
-
+STATUS_READY
 ;{if max_layer_z + 25 < printable_height}
 ;    END_PRINT DZ=25
 ;{elsif printable_height - max_layer_z > 0 }
